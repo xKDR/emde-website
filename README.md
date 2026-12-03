@@ -42,6 +42,22 @@ figure, table and sentence is a query against the database.
 - `feeds/alerts.xml`, `feeds/revisions.xml`: written by the build from the `alerts` and
   `revisions` tables.
 
+## Country pages
+
+A country page opens with the level of the currency against the US dollar, with the dated
+breaks as dashed lines and their dates as rotated labels. A date label that would collide with
+a more recent one at the current chart width is hidden, so the labels stay readable on narrow
+screens; widening the chart brings the hidden labels back. The dated-regime table shows each
+regime's span as readable dates, its number of weekly observations, the R² of the segment
+regression, the intercept and basket weights, and the residual standard error (RSE). RSE is the
+square root of the residual variance, in percentage points per week, and is easier to read than
+the variance itself.
+
+Below the table, two step charts show R² and RSE for every dated regime. The light dashed
+vertical lines in both charts, and in the basket-weight chart, are the dated breaks between
+regimes. The table and its CSV download use the same labels (`Regime`, `Observations`, `R²`,
+`Intercept`, `RSE`); the raw data exports keep the machine-readable `variance` column.
+
 ## Downloads
 
 Every page carries the same toolbar: `Data through`, `Updated`, `Next update`, and two

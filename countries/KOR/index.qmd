@@ -64,13 +64,37 @@ The dashed lines are the dated breaks between regimes.
 #| warning: false
 #| column: page-right
 knitr::kable(regimes_display(reg, regs), digits = 3, format = "html", table.attr = 'class="table table-striped table-hover"',
-             caption = "Basket weights, residual variance and R² of each dated regime")
+             caption = "Basket weights, residual standard error and R² of each dated regime")
 ```
 
 ```{r note}
 #| echo: false
 #| results: asis
 if (!is.na(ctry$note) && nzchar(ctry$note)) cat("*Note:*", ctry$note, "\n")
+```
+
+## Fit of the dated regimes
+
+The two charts summarise the regression fitted to each dated regime. R² is the share of the variation in the currency's weekly return that the basket explains. RSE is the residual standard error, the square root of the residual variance, in percentage points per week: it is the width of the band around the fitted basket. Each regime is a horizontal step over its own span, and the dashed lines are the dated breaks between regimes.
+
+### R²
+
+```{r fit-r2}
+#| echo: false
+#| message: false
+#| warning: false
+#| column: page-right
+plot_r2(reg, bd, LOGO)
+```
+
+### RSE
+
+```{r fit-rse}
+#| echo: false
+#| message: false
+#| warning: false
+#| column: page-right
+plot_rse(reg, bd, LOGO)
 ```
 
 ## Probability of a new regime
@@ -107,14 +131,14 @@ if (nrow(onl)) plot_variance(onl, al, bc, LOGO)
 
 ## Basket weights over time
 
-The step function is the weight estimated for each dated regime. The smooth line is the online filter's posterior mean each week, which uses only the data up to that week.
+The step function is the weight estimated for each dated regime. The smooth line is the online filter's posterior mean each week, which uses only the data up to that week. The dashed lines are the dated breaks between regimes.
 
 ```{r weights}
 #| echo: false
 #| message: false
 #| warning: false
 #| column: page-right
-plot_weights_online(reg, onl, regs, LOGO)
+plot_weights_online(reg, onl, regs, bd, LOGO)
 ```
 
 ## Alert history

@@ -53,7 +53,10 @@ observed. Replaced at every build.
 `b_intercept`, `b_usd`, `b_jpy`, `b_eur`, `b_gbp`, `variance`). The dated regimes of every build:
 one row per segment of the Bai-Perron partition chosen by BIC, with the OLS coefficients, the
 maximum-likelihood residual variance and the R-squared of the segment regression. A basket
-currency that is the country's own currency has `NULL` in its coefficient column.
+currency that is the country's own currency has `NULL` in its coefficient column. The country
+page and its display CSV report the residual standard error, `sqrt(variance)`, instead of the
+variance, with the headers `Regime`, `Observations`, `R²`, `Intercept`, the basket currencies
+and `RSE`; the raw data exports keep the `variance` column above.
 
 **breaks** (`build_id`, `ccy`, `breakdate`). The dated break dates of every build; the last
 observation of each regime but the final one. Redundant with `regimes` but convenient for the

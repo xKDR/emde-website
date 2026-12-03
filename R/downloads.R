@@ -104,7 +104,7 @@ country_readme <- function(tables, build, code = FALSE) {
     ) else "",
     "## Files\n\n",
     if (code) "" else paste0(
-      "- `", ctry$iso3[1], "_regimes.csv` — dated regimes, coefficients and residual variance\n",
+      "- `", ctry$iso3[1], "_regimes.csv` — dated regimes, coefficients and residual standard error\n",
       "- `", ctry$iso3[1], "_online.csv` — weekly filter output and variance statistics\n",
       "- `", ctry$iso3[1], "_returns.csv` — weekly returns used by both procedures\n",
       "- `", ctry$iso3[1], "_rates.csv` — daily exchange rate level\n",

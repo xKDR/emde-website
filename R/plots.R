@@ -37,16 +37,64 @@ xkdr_theme <- function(base_size = 10) {
     )
 }
 
-add_xkdr_branding <- function(ply_obj, logo) {
+add_xkdr_branding <- function(ply_obj, logo, extra_annotations = list()) {
   logo_uri <- knitr::image_uri(logo)
   ply_obj |>
     plotly::layout(
       images = list(list(source = logo_uri, xref = "paper", yref = "paper", x = 0.98, y = -0.03, sizex = 0.075, sizey = 0.075,
                          xanchor = "right", yanchor = "top", opacity = 1)),
-      annotations = list(list(x = 1, y = -0.12, text = "Source: XKDR Forum", showarrow = FALSE, xref = "paper", yref = "paper",
-                              xanchor = "right", yanchor = "top", font = list(size = 14, color = "#6c757d", family = emde_font)))
+      annotations = c(list(list(x = 1, y = -0.12, text = "Source: XKDR Forum", showarrow = FALSE, xref = "paper", yref = "paper",
+                               xanchor = "right", yanchor = "top", font = list(size = 14, color = "#6c757d", family = emde_font))),
+                      extra_annotations)
     ) |>
     plotly::config(displaylogo = FALSE)
+}
+
+# --- Country page: hide break-date labels that collide when the chart is drawn ---
+# The labels are rotated, so their horizontal footprint is their text height, not
+# their length; whether two fit depends on the rendered width, which is
+# responsive. This measures the drawn boxes on every draw and resize and hides a
+# label when it intersects one already kept. The annotations are in date order,
+# so walking them backwards keeps the most recent break of a collision. The
+# dashed break line and the hover data are unaffected.
+suppress_overlapping_break_labels <- function(ply) {
+  htmlwidgets::onRender(ply, "
+function(el) {
+  function tidy() {
+    var nodes = Array.prototype.slice.call(el.querySelectorAll('.annotation'));
+    var kept = [];
+    nodes.reverse().forEach(function(n) {
+      if (!/^\\d{4}-\\d{2}$/.test((n.textContent || '').trim())) return;
+      n.style.display = '';
+      var r = n.getBoundingClientRect();
+      var clash = kept.some(function(k) {
+        var q = k.getBoundingClientRect();
+        return !(r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom);
+      });
+      if (clash) { n.style.display = 'none'; } else { kept.push(n); }
+    });
+  }
+  function schedule() { window.requestAnimationFrame(tidy); }
+  el.on('plotly_afterplot', schedule);
+  el.on('plotly_relayout', schedule);
+  window.addEventListener('resize', schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(el);
+  schedule();
+}
+")
+}
+
+# --- Country page: the break dates as annotations over the level chart -------
+break_annotations <- function(bd, df) {
+  med  <- stats::median(df$rate, na.rm = TRUE)
+  idx  <- vapply(as.numeric(bd), function(b) which.min(abs(as.numeric(df$date) - b)), integer(1))
+  high <- df$rate[idx] > med
+  lapply(seq_along(bd), function(i) {
+    list(x = as.numeric(bd[i]), y = if (high[i]) 0.02 else 0.98, xref = "x", yref = "paper",
+         text = format(bd[i], "%Y-%m"), showarrow = FALSE, textangle = -90, xanchor = "right",
+         yanchor = if (high[i]) "bottom" else "top",
+         font = list(color = "grey50", size = 16, family = emde_font))
+  })
 }
 
 # --- Country page: level of the exchange rate with break dates ---------------
@@ -59,28 +107,46 @@ plot_level <- function(level, bd, label, logo) {
     ggplot2::labs(x = NULL, y = label) +
     xkdr_theme(16) +
     ggplot2::scale_y_continuous(labels = scales::label_comma(), expand = ggplot2::expansion(mult = c(0.04, 0.04)))
-  ply <- plotly::ggplotly(p, tooltip = c("x", "y"))
-  if (length(bd) > 0 && !any(is.na(bd))) {
-    med <- stats::median(df$rate, na.rm = TRUE)
-    for (b in bd) {
-      idx  <- which.min(abs(as.numeric(df$date) - b))
-      high <- df$rate[idx] > med
-      ply <- plotly::add_annotations(ply, x = b, y = if (high) 0.02 else 0.98, xref = "x", yref = "paper",
-        text = format(as.Date(b, origin = "1970-01-01"), "%Y-%m"), showarrow = FALSE, textangle = -90, xanchor = "right",
-        yanchor = if (high) "bottom" else "top", font = list(color = "grey50", size = 16, family = emde_font))
-    }
-  }
-  add_xkdr_branding(ply, logo)
+  ply  <- plotly::ggplotly(p, tooltip = c("x", "y"))
+  anns <- if (length(bd) > 0 && !any(is.na(bd))) break_annotations(bd, df) else list()
+  ply  <- add_xkdr_branding(ply, logo, anns)
+  if (length(anns)) ply <- suppress_overlapping_break_labels(ply)
+  ply
 }
 
-# --- Country page: the dated-regime table in the layout of the former fit (regime, n_obs, r2, coefficients)
+# --- Country page: the dated-regime table in the layout of the former fit (regime, observations, R², coefficients, RSE)
 regimes_display <- function(reg, regs) {
-  out <- data.frame(regime = sprintf("%s--%s", format(reg$start_date), format(reg$end_date)), n_obs = reg$n_obs, r2 = reg$r2,
-                    `(Intercept)` = reg$b_intercept, check.names = FALSE)
+  day <- function(d) format(as.Date(d), "%d %b %Y")
+  out <- data.frame(Regime = sprintf("%s – %s", day(reg$start_date), day(reg$end_date)),
+                    Observations = reg$n_obs, `R²` = reg$r2,
+                    Intercept = reg$b_intercept, check.names = FALSE)
   for (r in regs) out[[r]] <- reg[[regressor_cols[[r]]]]
-  out$`(Variance)` <- reg$variance
+  out$RSE <- sqrt(reg$variance)
   out
 }
+
+# --- Country page: R-squared and RSE of each dated regime ---------------------
+# reg: regimes_ccy(); bd: Date vector of dated breaks. One step per regime, with
+# the dated breaks drawn as light dashed lines.
+plot_fit_stat <- function(reg, bd, value, label, ylab, colour, logo, limits = NULL) {
+  d <- data.frame(date = c(reg$start_date, reg$end_date), value = rep(value, 2),
+                  start = rep(reg$start_date, 2), end = rep(reg$end_date, 2), n_obs = rep(reg$n_obs, 2))
+  d <- d[order(d$date), ]
+  d$hover <- sprintf("%s to %s<br>n = %d<br>%s = %s", format(d$start), format(d$end), d$n_obs, label,
+                     ifelse(is.na(d$value), "n/a", sprintf("%.3f", d$value)))
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = date, y = value)) +
+    ggplot2::geom_vline(xintercept = as.numeric(bd), colour = "grey85", linetype = "dashed", linewidth = 0.35) +
+    ggplot2::geom_line(ggplot2::aes(text = hover), linewidth = 2 / ggplot2::.pt, colour = colour) +
+    ggplot2::labs(x = NULL, y = ylab) +
+    xkdr_theme(16) +
+    (if (is.null(limits)) ggplot2::scale_y_continuous(labels = scales::label_comma(accuracy = 0.01), expand = ggplot2::expansion(mult = c(0.04, 0.08)))
+     else ggplot2::scale_y_continuous(labels = scales::label_comma(accuracy = 0.01), limits = limits, expand = ggplot2::expansion(mult = c(0.02, 0.06))))
+  plotly::ggplotly(p, tooltip = c("x", "y", "text")) |> add_xkdr_branding(logo)
+}
+
+plot_r2 <- function(reg, bd, logo) plot_fit_stat(reg, bd, reg$r2, "R²", "R²", "#3a6fb5", logo, limits = c(0, 1))
+
+plot_rse <- function(reg, bd, logo) plot_fit_stat(reg, bd, sqrt(reg$variance), "RSE", "RSE (percentage points)", "#EE6677", logo)
 
 # --- Landing page: R-squared timeline, one row per country (ISO3) ------------
 # regimes: regimes_all(); order: ISO3 codes top to bottom; events: data.frame(label, date)
@@ -227,7 +293,7 @@ plot_probability <- function(onl, alerts, bd, bc, logo) {
 }
 
 # reg: regimes_ccy(); onl: online_ccy() or NULL; regs: the basket currencies of this country
-plot_weights_online <- function(reg, onl, regs, logo) {
+plot_weights_online <- function(reg, onl, regs, bd, logo) {
   w <- do.call(rbind, lapply(regs, function(r) {
     # the step function: each regime's weight at its start and at its end
     d <- data.frame(date = c(reg$start_date, reg$end_date), Currency = r, Weight = rep(reg[[regressor_cols[[r]]]], 2), source = "dated regimes")
@@ -238,6 +304,7 @@ plot_weights_online <- function(reg, onl, regs, logo) {
     w <- rbind(w, o)
   }
   p <- ggplot2::ggplot(w, ggplot2::aes(x = date, y = Weight, colour = Currency, linetype = source)) +
+    ggplot2::geom_vline(xintercept = as.numeric(bd), colour = "grey85", linetype = "dashed", linewidth = 0.35) +
     ggplot2::geom_line(linewidth = 2 / ggplot2::.pt, alpha = 0.95) +
     ggplot2::scale_colour_manual(values = tol_bright[regs]) +
     ggplot2::scale_linetype_manual(values = c("dated regimes" = "solid", "online filter" = "dotted")) +

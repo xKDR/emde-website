@@ -45,6 +45,7 @@ website:
 format:
   html:
     theme: default
+    page-layout: full
     css: styles.css
     citations-hover: true
     link-citations: true

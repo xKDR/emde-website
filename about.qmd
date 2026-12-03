@@ -27,38 +27,9 @@ Dating is retrospective: it places breaks where they most probably were, given e
 
 Ajay Shah, Rounak Hande, Ayush Patnaik, Vimal Balasubramaniam.
 
-## Objectives
-
-- Build a continuously updating website that shows the exchange rate regimes (ERRs) of emerging markets.
-- Show the structural break dates of past regimes for an emerging market currency.
-- Provide an online detection system that alerts users when a regime change is probable, and feeds that deliver alerts and revisions.
-- Reveal the weights of the basket currencies over time, using exchange rate regressions.
-- Allow charts and datasets to be downloaded directly from the website.
-- Implement the framework for all emerging market currencies available in the BIS data [@bisdata].
-
-## Intended outcomes
-
-- A practical website for macro traders, central bankers and other finance professionals whose day-to-day work involves understanding currencies.
-- Make the framework of @zeileis2010testing accessible to a wide audience, from students of finance and economics to FX specialists making business decisions in firms.
-- Make ERR-related data, such as break dates, $R^2$, residual standard error and basket weights, easily available to other researchers.
-- A living website that updates on its own, without human intervention, and stays available to anyone interested.
-
 ## References
 
-Works that apply the method of @zeileis2010testing, the regression of @frankel1994yen segmented by structural change, to date and monitor exchange rate regimes:
-
-- Zeileis, A., Shah, A. and Patnaik, I. (2010). Testing, monitoring, and dating structural changes in exchange rate regimes. *Computational Statistics and Data Analysis* 54(6), 1696--1706.
-- Zeileis, A., Shah, A. and Patnaik, I. (2007). Exchange rate regime analysis using structural change methods. Research Report Series, Department of Statistics and Mathematics, WU Vienna.
-- Patnaik, I. and Shah, A. (2010). Does the currency regime shape unhedged currency exposure? *Journal of International Money and Finance* 29(5), 760--769.
-- Patnaik, I., Shah, A., Sethy, A. and Zeileis, A. (2010). A new global database of de facto exchange rate regimes. Working paper, National Institute of Public Finance and Policy.
-- Patnaik, I., Shah, A., Sethy, A. and Balasubramaniam, V. (2011). The exchange rate regime in Asia: from crisis to crisis. *International Review of Economics and Finance* 20(1), 32--43.
-- Balasubramaniam, V., Patnaik, I. and Shah, A. (2011). Who cares about the Chinese yuan? Working paper, National Institute of Public Finance and Policy.
-- Hari Kumar, S., Balasubramaniam, V., Patnaik, I. and Shah, A. (2020). Who cares about the Renminbi? Working paper.
-- Patnaik, I. and Sengupta, R. (2021). Analysing India's exchange rate regime. Working Paper 353, National Institute of Public Finance and Policy.
-- Sharma, A., Sengupta, R. and Shah, A. (2026). Exchange rate regime durability in a turbulent world. XKDR Forum.
-- Zeileis, A., Shah, A. and Patnaik, I. `fxregime`: Exchange Rate Regime Analysis. R package, CRAN. Patnaik, A. `FXRegime.jl`, the Julia port, XKDR Forum.
-
-### Other works cited
+Works that apply the method of @zeileis2010testing, the regression of @frankel1994yen segmented by structural change, to date and monitor exchange rate regimes include @zeileis2007exchange, @patnaik2010does, @patnaik2010new, @patnaik2011exchange, @balasubramaniam2011yuan, @balasubramaniam2020, @patnaik2021analysing, @sharma2026durability, @fxregime, and @fxregimejl.
 
 ::: {#refs}
 :::

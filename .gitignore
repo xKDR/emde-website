@@ -7,5 +7,8 @@
 /data/export/
 /data/raw/
 /countries/*/*.csv
+/countries/*/*.zip
 /err_status.csv
 /err_regimes_all.csv
+/err_data.zip
+/err_code.zip

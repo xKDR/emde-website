@@ -8,9 +8,12 @@ project:
     - "countries/*/index.qmd"
   resources:
     - "countries/**/*.csv"
+    - "countries/**/*.zip"
     - "feeds/*.xml"
     - err_regimes_all.csv
     - err_status.csv
+    - err_data.zip
+    - err_code.zip
 
 metadata-files:
   - _sidebar.yml

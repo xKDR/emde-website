@@ -7,7 +7,7 @@ title: "Nepal"
 #| message: false
 #| warning: false
 pacman::p_load(DBI, RSQLite, jsonlite, dplyr, ggplot2, scales, plotly, knitr)
-source("../../R/db.R"); source("../../R/plots.R")
+source("../../R/db.R"); source("../../R/plots.R"); source("../../R/ui.R"); source("../../R/downloads.R")
 LOGO <- "../../XKDRORGFILES/XKDR_Logomark_RGB_Full_Colour.png"
 ISO3 <- "NPL"
 con  <- err_con()
@@ -26,6 +26,14 @@ numeraire <- setting(con, B$build_id, "defaults.numeraire", numeric = FALSE)
 # the two downloadable tables are written next to the page from the database at render time
 write.csv(regimes_display(reg, regs), paste0(ISO3, "_regimes.csv"), row.names = FALSE)
 if (nrow(onl)) write.csv(onl[, setdiff(names(onl), "first_seen_build")], paste0(ISO3, "_online.csv"), row.names = FALSE)
+make_country_downloads(con, B, ISO3)
+```
+
+```{r toolbar}
+#| echo: false
+#| message: false
+#| results: asis
+cat(page_toolbar(con, B, ISO3))
 ```
 
 ```{r status}
@@ -65,10 +73,6 @@ knitr::kable(regimes_display(reg, regs), digits = 3, format = "html", table.attr
 if (!is.na(ctry$note) && nzchar(ctry$note)) cat("*Note:*", ctry$note, "\n")
 ```
 
-::: {.text-end style="margin-top: 10px;"}
-[Download table as CSV](NPL_regimes.csv){.btn .btn-outline-secondary .btn-sm download="NPL_regimes.csv"}
-:::
-
 ## Probability of a new regime
 
 ```{r prob-text}
@@ -100,10 +104,6 @@ cat(variance_text(onl, bc))
 #| column: page-right
 if (nrow(onl)) plot_variance(onl, al, bc, LOGO)
 ```
-
-::: {.text-end style="margin-top: 10px;"}
-[Download the filter output as CSV](NPL_online.csv){.btn .btn-outline-secondary .btn-sm download="NPL_online.csv"}
-:::
 
 ## Basket weights over time
 

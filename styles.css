@@ -174,6 +174,45 @@ td {
   .status-na { color: #1c1c1c; }
 }
 
+/* Shared page toolbar: update dates and the two download actions */
+.page-toolbar {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 0.65rem 0;
+  margin: 0 0 1.6rem 0;
+  font-size: 0.9rem;
+  color: #4a4a4a;
+}
+.page-toolbar-scope {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--xkdr-muted);
+  margin-bottom: 0.3rem;
+}
+.page-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  flex-wrap: wrap;
+}
+.page-toolbar-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+}
+.page-toolbar-dates > span { white-space: nowrap; }
+.page-toolbar-label { color: var(--xkdr-muted); }
+.page-toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.page-toolbar-actions .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+.page-toolbar-icon { font-family: monospace; font-weight: 600; line-height: 1; }
+@media (max-width: 768px) {
+  .page-toolbar-row { align-items: flex-start; }
+  .page-toolbar-actions { width: 100%; }
+}
+
 /* subscribe forms */
 .subscribe-box { border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.2rem; margin: 0.8rem 0 1.4rem 0; background: #fafafa; }
 .subscribe-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }

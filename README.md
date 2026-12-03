@@ -42,6 +42,14 @@ figure, table and sentence is a query against the database.
 - `feeds/alerts.xml`, `feeds/revisions.xml`: written by the build from the `alerts` and
   `revisions` tables.
 
+## Downloads
+
+Every page carries the same toolbar: `Data through`, `Updated`, `Next update`, and two
+buttons. On the front page the packages cover all countries; on a country page they cover
+that country only. `Download dataset` gives a zip of CSVs and a manifest. `Download code`
+gives a self-contained zip with that country's inputs, settings, reproduction script and
+expected outputs. The zips are written next to the page at render time and are not committed.
+
 ## Exporting
 
 `julia --project=julia julia/export.jl` writes every table to CSV under `data/export/`

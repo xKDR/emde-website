@@ -27,6 +27,10 @@ anchor_areas:
 bis:
   from: 1990-01-01
 
+# Page toolbar: the next update shown on every page is the build date plus this many days.
+updates:
+  cadence_days: 14
+
 # Countries. `code` is the BIS reference area (ISO2C), `iso3` the page folder, `ccy` the
 # currency explained, `name` and `region` the labels on the home page and in the sidebar.
 # This order is the row order on the landing page. Per-country overrides of `defaults`

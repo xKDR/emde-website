@@ -160,6 +160,9 @@ td {
 .status-likely { background: #eda100; }
 .status-stable { background: #1baf7a; color: #ffffff; }
 .status-ended  { background: #9a9a9a; color: #ffffff; }
+.status-anchor { background: #1d2f66; color: #ffffff; }
+.status-numeraire { background: #0f6b6b; color: #ffffff; }
+.status-developed { background: #5b7f99; color: #ffffff; }
 .status-na     { background: #e0e0e0; }
 .status-legend { margin: 0.5rem 0 0.25rem 0; }
 .status-legend .status-badge { font-weight: 500; }

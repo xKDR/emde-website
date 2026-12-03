@@ -10,6 +10,15 @@ emde_font <- "Latin Modern Roman"
 tol_bright <- c(USD = "#2a78d6", JPY = "#eb6834", EUR = "#1baf7a", GBP = "#eda100", "#e87ba4", "#008300", "#6250d6")
 # Status palette (validated all-pairs; labels always accompany the colour)
 status_cols <- c("New regime" = "#e34948", "Variance change" = "#6250d6", "Change likely" = "#eda100", "Stable" = "#1baf7a", "Data ended" = "#9a9a9a", "Not available" = "#d0d0d0")
+# Countries shown on the map but not analysed (config.yml `map`)
+map_extra_cols <- c("Anchor currency" = "#1d2f66", "Numeraire" = "#0f6b6b", "Developed, not analysed" = "#5b7f99")
+map_extra_css  <- c("Anchor currency" = "status-anchor", "Numeraire" = "status-numeraire", "Developed, not analysed" = "status-developed")
+map_extra_order <- c("Developed, not analysed", "Numeraire", "Anchor currency")
+map_extra_labels <- c(
+  "Anchor currency" = "Anchor currency: one of the four currencies in the basket regression (USD, JPY, EUR, GBP)",
+  "Numeraire" = "Numeraire: the New Zealand dollar, against which all returns are measured",
+  "Developed, not analysed" = "Developed, not analysed: BIS data available, outside the emerging-market sample"
+)
 status_badge <- function(st) {
   cls <- c("New regime" = "status-new", "Variance change" = "status-variance", "Change likely" = "status-likely", "Stable" = "status-stable", "Data ended" = "status-ended", "Not available" = "status-na")[st]
   sprintf('<span class="status-badge %s">%s</span>', ifelse(is.na(cls), "status-na", cls), st)
@@ -181,24 +190,38 @@ plot_timeline <- function(regimes, order, events, logo) {
 }
 
 # --- Home page: world map of statuses ------------------------------------------
-# status: status_all(); k: the alert horizon
-plot_map <- function(status, k, logo) {
+# status: status_all(); k: the alert horizon; extra: map_countries() rows for countries not analysed
+plot_map <- function(status, k, logo, extra = NULL) {
   st <- status; st$status <- factor(st$status, levels = names(status_cols))
   st$text <- sprintf("<b>%s</b> (%s)<br>Status: %s<br>Regime since: %s<br>USD weight: %s<br>P(change in last %s weeks): %s",
                      st$country, st$ccy, st$status, ifelse(is.na(st$regime_since), "n/a", format(st$regime_since)),
                      ifelse(is.na(st$usd_weight), "n/a", sprintf("%.2f", st$usd_weight)), k,
                      ifelse(is.na(st$p_change_26), "n/a", sprintf("%.2f", st$p_change_26)))
   st$href <- sprintf("countries/%s/index.html", st$iso3)
+  if (is.null(extra)) extra <- data.frame(iso3 = character(), ccy = character(), name = character(),
+                                          grp = character(), note = character(), stringsAsFactors = FALSE)
+  extra <- extra[!extra$iso3 %in% st$iso3, , drop = FALSE]
+  if (nrow(extra)) {
+    extra$text <- sprintf("<b>%s</b> (%s)<br>%s", extra$name, extra$ccy, extra$note)
+    extra$href <- ""
+  }
   g <- list(showframe = FALSE, showcoastlines = TRUE, coastlinecolor = "#d0d0d0", projection = list(type = "natural earth"),
             showland = TRUE, landcolor = "#f3f3f1", showocean = TRUE, oceancolor = "#ffffff", showcountries = TRUE,
-            countrycolor = "#e0e0e0", bgcolor = "rgba(0,0,0,0)", lataxis = list(range = c(-45, 60)))
+            countrycolor = "#e0e0e0", bgcolor = "rgba(0,0,0,0)", lataxis = list(range = c(-58, 84)))
   p <- plotly::plot_geo(height = 520)
+  for (grp in intersect(map_extra_order, unique(extra$grp))) {
+    d <- extra[extra$grp == grp, , drop = FALSE]; if (!nrow(d)) next
+    p <- plotly::add_trace(p, type = "choropleth", locations = d$iso3, locationmode = "ISO-3",
+                           z = rep(1, nrow(d)), colorscale = list(list(0, map_extra_cols[[grp]]), list(1, map_extra_cols[[grp]])),
+                           showscale = FALSE, text = d$text, hoverinfo = "text", customdata = d$href, name = grp,
+                           showlegend = FALSE, marker = list(line = list(color = "#ffffff", width = 0.6)), zmin = 0, zmax = 1)
+  }
   for (lv in levels(st$status)) {
     d <- st[st$status == lv, ]; if (!nrow(d)) next
     p <- plotly::add_trace(p, type = "choropleth", locations = d$iso3, locationmode = "ISO-3",
                            z = rep(1, nrow(d)), colorscale = list(list(0, status_cols[[lv]]), list(1, status_cols[[lv]])),
                            showscale = FALSE, text = d$text, hoverinfo = "text", customdata = d$href, name = lv,
-                           marker = list(line = list(color = "#ffffff", width = 0.6)), zmin = 0, zmax = 1)
+                           showlegend = FALSE, marker = list(line = list(color = "#ffffff", width = 0.6)), zmin = 0, zmax = 1)
   }
   p <- plotly::layout(p, geo = g, margin = list(l = 0, r = 0, t = 0, b = 0), paper_bgcolor = "rgba(0,0,0,0)", font = list(family = emde_font)) |>
     plotly::config(displaylogo = FALSE, modeBarButtonsToRemove = c("select2d", "lasso2d"))
@@ -206,9 +229,12 @@ plot_map <- function(status, k, logo) {
 }
 
 map_legend <- function() {
+  status_labs <- c("New regime: a probability alert fired within the last 26 weeks", "Variance change: only a variance alert fired within the last 26 weeks", "Change likely: probability above the threshold, alert not yet confirmed", "Stable", "Data ended: the BIS no longer publishes a daily rate; not monitored")
+  extra_cls <- unname(map_extra_css[names(map_extra_labels)])
+  extra_labs <- unname(map_extra_labels)
   paste0('<div class="status-legend">',
-         paste(sprintf('<span class="status-badge %s">%s</span>', c("status-new", "status-variance", "status-likely", "status-stable", "status-ended"),
-                       c("New regime: a probability alert fired within the last 26 weeks", "Variance change: only a variance alert fired within the last 26 weeks", "Change likely: probability above the threshold, alert not yet confirmed", "Stable", "Data ended: the BIS no longer publishes a daily rate; not monitored")), collapse = ""),
+         paste(sprintf('<span class="status-badge %s">%s</span>', c("status-new", "status-variance", "status-likely", "status-stable", "status-ended", extra_cls),
+                       c(status_labs, extra_labs)), collapse = ""),
          '</div>')
 }
 

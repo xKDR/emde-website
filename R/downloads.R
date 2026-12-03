@@ -196,7 +196,7 @@ make_global_downloads <- function(con, build) {
 
   data_dir <- tempfile("err_all_"); dir.create(data_dir)
   on.exit(unlink(data_dir, recursive = TRUE), add = TRUE)
-  for (t in c("builds", "settings", "countries", "events", "rates", "returns",
+  for (t in c("builds", "settings", "countries", "map_countries", "events", "rates", "returns",
               "regimes", "breaks", "online", "alerts", "status", "revisions")) {
     write.csv(q(con, paste0("SELECT * FROM ", t)), file.path(data_dir, paste0(t, ".csv")), row.names = FALSE, na = "")
   }

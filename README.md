@@ -29,8 +29,9 @@ figure, table and sentence is a query against the database.
 ## Where things are
 
 - `config.yml`: the only file to edit. Countries (BIS reference area, ISO3, currency, name,
-  region), the regression and dating settings, the filter's fixed prior and the alert, variance
-  and status rules.
+  region), the `map` block for countries shown on the home-page map but not analysed, the
+  regression and dating settings, the filter's fixed prior and the alert, variance and status
+  rules.
 - `data/err.sqlite`: the database, not committed. Its schema and invariants are in
   `docs/DATABASE.md`. The online filter output and the alerts are append-only; every build's
   dating and status are kept.
@@ -41,6 +42,21 @@ figure, table and sentence is a query against the database.
 - `templates/country.qmd.tpl`: the country page, filled in by the build.
 - `feeds/alerts.xml`, `feeds/revisions.xml`: written by the build from the `alerts` and
   `revisions` tables.
+
+## Home-page map
+
+The map colours the analysed emerging-market currencies by status. It also shows three classes
+of countries that are not analysed, defined in the `map` block of `config.yml`:
+
+- **Anchor currency**: the countries that issue the four currencies in the basket regression
+  (USD, JPY, EUR, GBP). Euro-area members are listed individually.
+- **Numeraire**: New Zealand, issuer of the NZD against which every return is measured.
+- **Developed, not analysed**: developed economies for which the BIS publishes a daily rate
+  but which are outside the emerging-market sample.
+
+The build writes these rows to the `map_countries` table; the map and its legend read them from
+there. A country in the `map` block should not also appear in `countries`. The extra countries
+carry a hover note and do not link to a country page.
 
 ## Country pages
 

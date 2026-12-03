@@ -36,6 +36,11 @@ configured countries of the latest build: the BIS reference area (`iso2`), the c
 the labels used on the pages, the home-page order, whether a page could be built and any note
 from the fit (for example a fallback to a single regime).
 
+**map_countries** (`iso3`, `ccy`, `name`, `grp`, `note`). Countries shown on the home-page map
+but not analysed: the anchor-currency countries, the numeraire and the developed economies for
+which the BIS publishes data. `grp` is the map class used for the colour and the legend, and
+`note` is the hover sentence. From the `map` block in `config.yml`.
+
 **events** (`date`, `label`). The vertical lines on the home-page timeline, from `config.yml`.
 
 **rates** (`ccy`, `date`, `rate`, `first_seen_build`). Daily BIS rates in local currency units

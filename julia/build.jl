@@ -224,6 +224,10 @@ exec(db, "DELETE FROM countries")
 insert_rows(db, "INSERT INTO countries (iso3, iso2, ccy, name, region, sort_order, has_page, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             ((c.iso3, c.iso2, c.ccy, c.name, c.region, c.sort_order, haskey(failed, c.iso3) ? 0 : 1,
               haskey(failed, c.iso3) ? failed[c.iso3] : something(findfirst(r -> r.iso3 == c.iso3, built), 0) == 0 ? "" : built[findfirst(r -> r.iso3 == c.iso3, built)].note) for c in eachrow(countries)))
+mc = map_country_table(cfg)
+exec(db, "DELETE FROM map_countries")
+insert_rows(db, "INSERT INTO map_countries (iso3, ccy, name, grp, note) VALUES (?, ?, ?, ?, ?)",
+            ((m.iso3, m.ccy, m.name, m.grp, m.note) for m in eachrow(mc)))
 
 # ---- 5. status of every country --------------------------------------------------------------
 recent = Int(get(get(bc, "status", Dict()), "recent_weeks", 26)); stale = Int(get(get(bc, "status", Dict()), "stale_weeks", 52))

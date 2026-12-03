@@ -81,6 +81,51 @@ countries:
   - {code: VE, iso3: VEN, ccy: VES, name: "Venezuela", region: "Latin America & Caribbean"}
   - {code: ZA, iso3: ZAF, ccy: ZAR, name: "South Africa", region: "Sub-Saharan Africa"}
 
+# Countries shown on the home-page map but not analysed. `group` is the map class:
+# "Anchor currency" (the four currencies in the basket regression), "Numeraire", or
+# "Developed, not analysed" (BIS data available, outside the emerging-market sample).
+map:
+  # Anchor currencies
+  - {iso3: USA, ccy: USD, name: "United States", group: "Anchor currency"}
+  - {iso3: JPN, ccy: JPY, name: "Japan", group: "Anchor currency"}
+  - {iso3: GBR, ccy: GBP, name: "United Kingdom", group: "Anchor currency"}
+  # Euro area (EUR)
+  - {iso3: AUT, ccy: EUR, name: "Austria", group: "Anchor currency"}
+  - {iso3: BEL, ccy: EUR, name: "Belgium", group: "Anchor currency"}
+  - {iso3: HRV, ccy: EUR, name: "Croatia", group: "Anchor currency"}
+  - {iso3: CYP, ccy: EUR, name: "Cyprus", group: "Anchor currency"}
+  - {iso3: EST, ccy: EUR, name: "Estonia", group: "Anchor currency"}
+  - {iso3: FIN, ccy: EUR, name: "Finland", group: "Anchor currency"}
+  - {iso3: FRA, ccy: EUR, name: "France", group: "Anchor currency"}
+  - {iso3: DEU, ccy: EUR, name: "Germany", group: "Anchor currency"}
+  - {iso3: GRC, ccy: EUR, name: "Greece", group: "Anchor currency"}
+  - {iso3: IRL, ccy: EUR, name: "Ireland", group: "Anchor currency"}
+  - {iso3: ITA, ccy: EUR, name: "Italy", group: "Anchor currency"}
+  - {iso3: LVA, ccy: EUR, name: "Latvia", group: "Anchor currency"}
+  - {iso3: LTU, ccy: EUR, name: "Lithuania", group: "Anchor currency"}
+  - {iso3: LUX, ccy: EUR, name: "Luxembourg", group: "Anchor currency"}
+  - {iso3: MLT, ccy: EUR, name: "Malta", group: "Anchor currency"}
+  - {iso3: NLD, ccy: EUR, name: "Netherlands", group: "Anchor currency"}
+  - {iso3: PRT, ccy: EUR, name: "Portugal", group: "Anchor currency"}
+  - {iso3: SVK, ccy: EUR, name: "Slovakia", group: "Anchor currency"}
+  - {iso3: SVN, ccy: EUR, name: "Slovenia", group: "Anchor currency"}
+  - {iso3: ESP, ccy: EUR, name: "Spain", group: "Anchor currency"}
+  # Numeraire
+  - {iso3: NZL, ccy: NZD, name: "New Zealand", group: "Numeraire"}
+  # Developed economies with BIS data, outside the sample
+  - {iso3: AUS, ccy: AUD, name: "Australia", group: "Developed, not analysed"}
+  - {iso3: CAN, ccy: CAD, name: "Canada", group: "Developed, not analysed"}
+  - {iso3: CHE, ccy: CHF, name: "Switzerland", group: "Developed, not analysed"}
+  - {iso3: CZE, ccy: CZK, name: "Czechia", group: "Developed, not analysed"}
+  - {iso3: DNK, ccy: DKK, name: "Denmark", group: "Developed, not analysed"}
+  - {iso3: HKG, ccy: HKD, name: "Hong Kong", group: "Developed, not analysed"}
+  - {iso3: ISL, ccy: ISK, name: "Iceland", group: "Developed, not analysed"}
+  - {iso3: ISR, ccy: ILS, name: "Israel", group: "Developed, not analysed"}
+  - {iso3: NOR, ccy: NOK, name: "Norway", group: "Developed, not analysed"}
+  - {iso3: SGP, ccy: SGD, name: "Singapore", group: "Developed, not analysed"}
+  - {iso3: SWE, ccy: SEK, name: "Sweden", group: "Developed, not analysed"}
+  - {iso3: TWN, ccy: TWD, name: "Taiwan", group: "Developed, not analysed"}
+
 # Vertical lines on the landing-page timeline.
 events:
   - {label: "Asian Financial Crisis (Jul 1997)", date: 1997-07-01}

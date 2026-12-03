@@ -46,6 +46,12 @@ status_all <- function(con, build_id) {
   d <- q(con, "SELECT s.*, c.iso3, c.name AS country, c.sort_order FROM status s JOIN countries c ON c.ccy = s.ccy WHERE s.build_id = ? ORDER BY c.sort_order", build_id)
   as_date_cols(d, c("regime_since", "online_start", "last_alert_date", "last_prob_alert_date", "last_var_alert_date", "last_obs"))
 }
+map_countries <- function(con) {
+  if (!DBI::dbExistsTable(con, "map_countries"))
+    return(data.frame(iso3 = character(), ccy = character(), name = character(), grp = character(),
+                      note = character(), stringsAsFactors = FALSE))
+  q(con, "SELECT iso3, ccy, name, grp, note FROM map_countries ORDER BY grp, name")
+}
 regimes_all <- function(con, build_id) {
   d <- q(con, "SELECT r.*, c.iso3, c.name AS country FROM regimes r JOIN countries c ON c.ccy = r.ccy WHERE r.build_id = ? ORDER BY c.sort_order, r.regime_no", build_id)
   as_date_cols(d, c("start_date", "end_date"))

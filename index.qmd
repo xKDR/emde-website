@@ -12,6 +12,7 @@ source("R/db.R"); source("R/plots.R"); source("R/ui.R"); source("R/downloads.R")
 con <- err_con()
 B   <- latest_build(con); bc <- bocpd_settings(con, B$build_id); k <- bc$alert$k
 st  <- status_all(con, B$build_id)
+map_extra <- map_countries(con)
 reg <- regimes_all(con, B$build_id)
 ev  <- events_all(con)
 n_new <- sum(st$status == "New regime"); n_var <- sum(st$status == "Variance change"); n_likely <- sum(st$status == "Change likely"); n_stable <- sum(st$status == "Stable"); n_ended <- sum(st$status == "Data ended")
@@ -28,20 +29,20 @@ make_global_downloads(con, B)
 cat(page_toolbar(con, B))
 ```
 
-Which major currencies does each emerging market currency track, when did that change, and is it changing now? For every country on the map the basket weights on the US dollar, the yen, the euro and sterling are estimated week by week, the dates at which the basket changed are dated with hindsight, and an online filter gives the current probability that a new regime has begun, and a second detector watches the width of the band. Hover over a country for its status; click to open its page. The [methodology](methods.qmd) page describes the procedures, and the [subscribe](subscribe.qmd) page offers two feeds: new alerts, and retrospective revisions.
+Which major currencies does each emerging market currency track, when did that change, and is it changing now? For each emerging-market currency on the map the basket weights on the US dollar, the yen, the euro and sterling are estimated week by week, the dates at which the basket changed are dated with hindsight, and an online filter gives the current probability that a new regime has begun, and a second detector watches the width of the band. The map also marks the countries that issue the four anchor currencies, the numeraire, and the developed economies for which the BIS publishes data but which are outside the sample. Hover over a country for its status; click to open its page. The [methodology](methods.qmd) page describes the procedures, and the [subscribe](subscribe.qmd) page offers two feeds: new alerts, and retrospective revisions.
 
 ```{r map}
 #| echo: false
 #| message: false
 #| warning: false
-plot_map(st, k, "XKDRORGFILES/XKDR_Logomark_RGB_Full_Colour.png")
+plot_map(st, k, "XKDRORGFILES/XKDR_Logomark_RGB_Full_Colour.png", map_extra)
 ```
 
 ```{r legend}
 #| echo: false
 #| results: asis
 cat(map_legend())
-cat(sprintf("\n\nData to %s. %d countries: %d with a new regime, %d with a change in variance only, %d where a change is likely, %d stable, %d whose published series has ended and which are no longer monitored.\n", format(as.Date(B$data_end)), nrow(st), n_new, n_var, n_likely, n_stable, n_ended))
+cat(sprintf("\n\nData to %s. %d emerging-market currencies analysed: %d with a new regime, %d with a change in variance only, %d where a change is likely, %d stable, %d whose published series has ended and which are no longer monitored. The map also shows the anchor-currency countries, the numeraire and the developed economies with BIS data that are outside the sample.\n", format(as.Date(B$data_end)), nrow(st), n_new, n_var, n_likely, n_stable, n_ended))
 ```
 
 ## Status of every currency

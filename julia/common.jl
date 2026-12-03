@@ -31,6 +31,29 @@ end
 
 asdate(x) = x isa Date ? x : Date(string(x))
 
+"One row per country shown on the home-page map but not analysed (config.yml `map`)."
+function map_country_table(cfg)
+    df = DataFrame(iso3 = String[], ccy = String[], name = String[], grp = String[], note = String[])
+    for e in get(cfg, "map", [])
+        e isa AbstractDict || error("config.yml: every map entry needs iso3, ccy, name and group; got $(e)")
+        iso3 = uppercase(string(e["iso3"])); ccy = uppercase(string(e["ccy"]))
+        grp = string(e["group"]); name = string(e["name"])
+        note = if grp == "Anchor currency"
+            ccy == "EUR" ? "Euro area member; EUR is one of the four basket currencies" :
+                           "$ccy is one of the four basket currencies"
+        elseif grp == "Numeraire"
+            "All returns are measured against the $ccy; not analysed"
+        elseif grp == "Developed, not analysed"
+            "BIS publishes a daily rate, but it is outside the emerging-market sample"
+        else
+            error("config.yml: unknown map group $(grp)")
+        end
+        push!(df, (iso3, ccy, name, grp, string(get(e, "note", note))))
+    end
+    allunique(df.iso3) || error("config.yml: duplicate map iso3 codes")
+    df
+end
+
 # ---- BIS download: one request per reference area, cached under data/raw/bis/ --------------
 bis_url(area, from) = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.$(area)..A?format=csv&startPeriod=$(from)"
 
@@ -182,6 +205,8 @@ const SCHEMA = [
          PRIMARY KEY (build_id, key))""",
     """CREATE TABLE IF NOT EXISTS countries (iso3 TEXT PRIMARY KEY, iso2 TEXT, ccy TEXT UNIQUE, name TEXT, region TEXT,
          sort_order INTEGER, has_page INTEGER NOT NULL DEFAULT 1, note TEXT)""",
+    """CREATE TABLE IF NOT EXISTS map_countries (iso3 TEXT PRIMARY KEY, ccy TEXT NOT NULL, name TEXT NOT NULL,
+         grp TEXT NOT NULL, note TEXT)""",
     """CREATE TABLE IF NOT EXISTS events (date TEXT NOT NULL, label TEXT NOT NULL)""",
     """CREATE TABLE IF NOT EXISTS rates (ccy TEXT NOT NULL, date TEXT NOT NULL, rate REAL NOT NULL,
          first_seen_build INTEGER NOT NULL, PRIMARY KEY (ccy, date))""",

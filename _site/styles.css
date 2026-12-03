@@ -1,5 +1,5 @@
-/* 
- * styles.css for EMDE Website 
+/*
+ * styles.css for EMDE Website
  * Aesthetic: Clean, academic, mirroring XKDR Forum and LaTeX templates
  */
 
@@ -8,7 +8,7 @@
   --xkdr-orange: rgb(242, 122, 105);     /* SpOrange */
   --xkdr-lightgray: rgb(242, 244, 241);  /* SpLightGray */
   --xkdr-nearblack: rgb(28, 28, 28);     /* SpNearBlack */
-  
+
   --xkdr-bg: #ffffff;
   --xkdr-muted: #6c757d;
   --font-family-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -25,8 +25,8 @@ body {
 }
 
 /* Typography - Bold, crisp headers mimicking articleXKDR.sty structure */
-h1, h2, h3, h4, h5, h6, 
-.quarto-title h1, 
+h1, h2, h3, h4, h5, h6,
+.quarto-title h1,
 .quarto-title-block h1 {
   font-family: var(--font-family-sans);
   font-weight: 700;
@@ -92,7 +92,7 @@ a:hover {
 
 /* Logo Sizing for the Navbar */
 .navbar-brand img, .navbar-logo {
-  max-height: 50px; 
+  max-height: 50px;
   width: auto;
   margin-right: 15px;
 }
@@ -172,6 +172,45 @@ td {
 }
 @media (prefers-color-scheme: dark) {
   .status-na { color: #1c1c1c; }
+}
+
+/* Shared page toolbar: update dates and the two download actions */
+.page-toolbar {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 0.65rem 0;
+  margin: 0 0 1.6rem 0;
+  font-size: 0.9rem;
+  color: #4a4a4a;
+}
+.page-toolbar-scope {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--xkdr-muted);
+  margin-bottom: 0.3rem;
+}
+.page-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  flex-wrap: wrap;
+}
+.page-toolbar-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+}
+.page-toolbar-dates > span { white-space: nowrap; }
+.page-toolbar-label { color: var(--xkdr-muted); }
+.page-toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.page-toolbar-actions .btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+.page-toolbar-icon { font-family: monospace; font-weight: 600; line-height: 1; }
+@media (max-width: 768px) {
+  .page-toolbar-row { align-items: flex-start; }
+  .page-toolbar-actions { width: 100%; }
 }
 
 /* subscribe forms */

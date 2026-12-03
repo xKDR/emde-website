@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – EMDE</title>
+<title>About – Exchange rate regimes</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,7 +59,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0815c480559380816a4d1ea211a47e91.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5e3324db48ad5b2344a12e5f3f1a4a7d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ed16679b78790d38a8fb507517c22ef8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -121,7 +121,7 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed fullcontent quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -132,7 +132,7 @@ window.Quarto = {
     <img src="./XKDRORGFILES/XKDR_Logomark_RGB_Full_Colour.png" alt="" class="navbar-logo">
     </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">EMDE</span>
+    <span class="navbar-title">Exchange rate regimes</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -146,8 +146,23 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./methods.html"> 
+<span class="menu-text">Methodology</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./subscribe.html"> 
+<span class="menu-text">Subscribe</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./about.html" aria-current="page"> 
 <span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./feeds/alerts.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text">Alerts feed</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -167,7 +182,7 @@ window.Quarto = {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
@@ -509,7 +524,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -518,7 +533,7 @@ window.Quarto = {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-right">
 
     
   
@@ -533,12 +548,11 @@ window.Quarto = {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>The exchange rate is one of the most important prices in an economy. It acts as an automatic stabiliser and affects all aspects of finance, from trade to foreign flows. Macro traders, central bankers and other finance professionals are therefore interested in the de facto exchange rate decisions of central banks, which can differ from the regime a country announces <span class="citation" data-cites="calvo2002fear ilzetzki2022rethinking">(<a href="#ref-calvo2002fear" role="doc-biblioref">Calvo and Reinhart 2002</a>; <a href="#ref-ilzetzki2022rethinking" role="doc-biblioref">Ilzetzki, Reinhart, and Rogoff 2022</a>)</span>.</p>
-<p><span class="citation" data-cites="sharma2026">Sharma, Sengupta, and Shah (<a href="#ref-sharma2026" role="doc-biblioref">2026</a>)</span> implement the methodology developed in <span class="citation" data-cites="zeileis2010testing">Zeileis, Shah, and Patnaik (<a href="#ref-zeileis2010testing" role="doc-biblioref">2010</a>)</span> for 41 emerging market economies, revealing the de facto behaviour of central banks in FX markets. This website operationalises that work and keeps it up to date.</p>
 </section>
 <section id="methodology" class="level2">
 <h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
 <p>Following <span class="citation" data-cites="zeileis2010testing">Zeileis, Shah, and Patnaik (<a href="#ref-zeileis2010testing" role="doc-biblioref">2010</a>)</span>, the de facto regime of a currency is inferred by regressing its returns on the returns of a basket of major currencies, with all rates measured against a neutral numeraire currency, as in <span class="citation" data-cites="frankel1994yen">Frankel and Wei (<a href="#ref-frankel1994yen" role="doc-biblioref">1994</a>)</span>. The coefficients are the basket weights: a weight on the US dollar close to one with a high <span class="math inline">\(R^2\)</span> points to a dollar peg, while small weights and a low <span class="math inline">\(R^2\)</span> point to a float.</p>
-<p>The weights are allowed to change over time. Structural break dates are estimated with the multiple-break framework of <span class="citation" data-cites="bai1998estimating">Bai and Perron (<a href="#ref-bai1998estimating" role="doc-biblioref">1998</a>)</span>, as implemented in the <code>fxregime</code> R package, and the number of breaks is chosen by the BIC. Each stretch between two breaks is a regime, and for each regime the site reports the estimated weights, the <span class="math inline">\(R^2\)</span> and the residual variance.</p>
+<p>The weights are allowed to change over time. Structural break dates are estimated with the multiple-break framework of <span class="citation" data-cites="bai1998estimating">Bai and Perron (<a href="#ref-bai1998estimating" role="doc-biblioref">1998</a>)</span>, as implemented in the <code>fxregime</code> R package and its Julia port <code>FXRegime.jl</code>, and the number of breaks is chosen by the BIC. Each stretch between two breaks is a regime, and for each regime the site reports the estimated weights, the <span class="math inline">\(R^2\)</span> and the residual variance.</p>
 <p>Default settings used on this website:</p>
 <ul>
 <li>weekly exchange rate returns, from the bilateral exchange rates published by the BIS <span class="citation" data-cites="bisdata">(<a href="#ref-bisdata" role="doc-biblioref">Bank for International Settlements 2026</a>)</span>;</li>
@@ -546,30 +560,18 @@ window.Quarto = {
 <li>basket currencies: USD, JPY, EUR and GBP (a country’s own currency is dropped from its basket);</li>
 <li>minimum regime length of 26 weeks and at most 10 breaks, with the number of breaks chosen by BIC.</li>
 </ul>
-<p>Every country page lets you download the exact R script and input data used, so each result can be reproduced. Earlier applications of this approach to the role of the renminbi as an anchor currency include <span class="citation" data-cites="balasubramaniam2011yuan">Balasubramaniam, Patnaik, and Shah (<a href="#ref-balasubramaniam2011yuan" role="doc-biblioref">2011</a>)</span> and <span class="citation" data-cites="balasubramaniam2020">Hari Kumar et al. (<a href="#ref-balasubramaniam2020" role="doc-biblioref">2020</a>)</span>.</p>
+<section id="detecting-a-new-regime-online" class="level3">
+<h3 class="anchored" data-anchor-id="detecting-a-new-regime-online">Detecting a new regime online</h3>
+<p>Dating is retrospective: it places breaks where they most probably were, given everything observed since. The online filter is prospective: each week it gives the probability that the regime in force has ended, using only the data to that week, so what it reports is never revised. The <a href="./methods.html">methodology</a> page sets out both procedures and the alert rule. Every country page lets you download the dated-regime table and the filter output, and the repository holds the code that produced them, so each result can be reproduced. Earlier applications of this approach to the role of the renminbi as an anchor currency include <span class="citation" data-cites="balasubramaniam2011yuan">Balasubramaniam, Patnaik, and Shah (<a href="#ref-balasubramaniam2011yuan" role="doc-biblioref">2011</a>)</span> and <span class="citation" data-cites="balasubramaniam2020">Hari Kumar et al. (<a href="#ref-balasubramaniam2020" role="doc-biblioref">2020</a>)</span>.</p>
 </section>
-<section id="objectives" class="level2">
-<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
-<ul>
-<li>Operationalise the framework of <span class="citation" data-cites="sharma2026">Sharma, Sengupta, and Shah (<a href="#ref-sharma2026" role="doc-biblioref">2026</a>)</span> to build a continuously updating website that shows the exchange rate regimes (ERRs) of emerging markets.</li>
-<li>Show the structural break dates of past regimes for an emerging market currency.</li>
-<li>Provide a live monitoring system, based on empirical fluctuation processes (efp), that alerts users when there is a potential regime change <span class="citation" data-cites="zeileis2010testing">(<a href="#ref-zeileis2010testing" role="doc-biblioref">Zeileis, Shah, and Patnaik 2010</a>)</span>.</li>
-<li>Reveal the weights of the basket currencies over time, using exchange rate regressions.</li>
-<li>Allow charts and datasets to be downloaded directly from the website.</li>
-<li>Implement the framework for all emerging market currencies available in the BIS data <span class="citation" data-cites="bisdata">(<a href="#ref-bisdata" role="doc-biblioref">Bank for International Settlements 2026</a>)</span>.</li>
-</ul>
 </section>
-<section id="intended-outcomes" class="level2">
-<h2 class="anchored" data-anchor-id="intended-outcomes">Intended outcomes</h2>
-<ul>
-<li>A practical website for macro traders, central bankers and other finance professionals whose day-to-day work involves understanding currencies.</li>
-<li>Make the framework of <span class="citation" data-cites="zeileis2010testing">Zeileis, Shah, and Patnaik (<a href="#ref-zeileis2010testing" role="doc-biblioref">2010</a>)</span> accessible to a wide audience, from students of finance and economics to FX specialists making business decisions in firms.</li>
-<li>Make ERR-related data, such as break dates, <span class="math inline">\(R^2\)</span>, residual standard error and basket weights, easily available to other researchers.</li>
-<li>A “living” website that updates on its own, without human intervention, and stays available to anyone interested.</li>
-</ul>
+<section id="contributors" class="level2">
+<h2 class="anchored" data-anchor-id="contributors">Contributors</h2>
+<p>Ajay Shah, Rounak Hande, Ayush Patnaik, Vimal Balasubramaniam.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Works that apply the method of <span class="citation" data-cites="zeileis2010testing">Zeileis, Shah, and Patnaik (<a href="#ref-zeileis2010testing" role="doc-biblioref">2010</a>)</span>, the regression of <span class="citation" data-cites="frankel1994yen">Frankel and Wei (<a href="#ref-frankel1994yen" role="doc-biblioref">1994</a>)</span> segmented by structural change, to date and monitor exchange rate regimes include <span class="citation" data-cites="zeileis2007exchange">Zeileis, Shah, and Patnaik (<a href="#ref-zeileis2007exchange" role="doc-biblioref">2007</a>)</span>, <span class="citation" data-cites="patnaik2010does">Patnaik and Shah (<a href="#ref-patnaik2010does" role="doc-biblioref">2010</a>)</span>, <span class="citation" data-cites="patnaik2010new">Patnaik et al. (<a href="#ref-patnaik2010new" role="doc-biblioref">2010</a>)</span>, <span class="citation" data-cites="patnaik2011exchange">Patnaik et al. (<a href="#ref-patnaik2011exchange" role="doc-biblioref">2011</a>)</span>, <span class="citation" data-cites="balasubramaniam2011yuan">Balasubramaniam, Patnaik, and Shah (<a href="#ref-balasubramaniam2011yuan" role="doc-biblioref">2011</a>)</span>, <span class="citation" data-cites="balasubramaniam2020">Hari Kumar et al. (<a href="#ref-balasubramaniam2020" role="doc-biblioref">2020</a>)</span>, <span class="citation" data-cites="patnaik2021analysing">Patnaik and Sengupta (<a href="#ref-patnaik2021analysing" role="doc-biblioref">2021</a>)</span>, <span class="citation" data-cites="sharma2026durability">Sharma, Sengupta, and Shah (<a href="#ref-sharma2026durability" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="fxregime">Zeileis, Shah, and Patnaik (<a href="#ref-fxregime" role="doc-biblioref">2026</a>)</span>, and <span class="citation" data-cites="fxregimejl">Hande, Patnaik, and Balasubramaniam (<a href="#ref-fxregimejl" role="doc-biblioref">2026</a>)</span>.</p>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-bai1998estimating" class="csl-entry" role="listitem">
 Bai, Jushan, and Pierre Perron. 1998. <span>“Estimating and Testing Linear Models with Multiple Structural Changes.”</span> <em>Econometrica</em>, 47–78.
@@ -586,17 +588,38 @@ Calvo, Guillermo A, and Carmen M Reinhart. 2002. <span>“Fear of Floating.”</
 <div id="ref-frankel1994yen" class="csl-entry" role="listitem">
 Frankel, Jeffrey A, and Shang-Jin Wei. 1994. <span>“Yen Bloc or Dollar Bloc? Exchange Rate Policies of the East Asian Economies.”</span> In <em>Macroeconomic Linkage: Savings, Exchange Rates, and Capital Flows</em>, 295–333. University of Chicago Press.
 </div>
+<div id="ref-fxregimejl" class="csl-entry" role="listitem">
+Hande, Rounak, Ayush Patnaik, and Vimal Balasubramaniam. 2026. <em>FXRegime.jl</em>. XKDR Forum. <a href="https://github.com/xKDR/FXRegime.jl">https://github.com/xKDR/FXRegime.jl</a>.
+</div>
 <div id="ref-balasubramaniam2020" class="csl-entry" role="listitem">
 Hari Kumar, Shekhar, Vimal Balasubramaniam, Ila Patnaik, and Ajay Shah. 2020. <span>“Who Cares about the Renminbi?”</span> 2020 Papers. Job Market Papers. <a href="https://EconPapers.repec.org/RePEc:jmp:jm2020:pha1373">https://EconPapers.repec.org/RePEc:jmp:jm2020:pha1373</a>.
 </div>
 <div id="ref-ilzetzki2022rethinking" class="csl-entry" role="listitem">
 Ilzetzki, Ethan, Carmen M Reinhart, and Kenneth S Rogoff. 2022. <span>“Rethinking Exchange Rate Regimes.”</span> In <em>Handbook of International Economics</em>, 6:91–145. Elsevier.
 </div>
-<div id="ref-sharma2026" class="csl-entry" role="listitem">
+<div id="ref-patnaik2021analysing" class="csl-entry" role="listitem">
+Patnaik, Ila, and Rajeswari Sengupta. 2021. <em>Analyzing India’s Exchange Rate Regime</em>. Vol. 353.
+</div>
+<div id="ref-patnaik2010does" class="csl-entry" role="listitem">
+Patnaik, Ila, and Ajay Shah. 2010. <span>“Does the Currency Regime Shape Unhedged Currency Exposure?”</span> <em>Journal of International Money and Finance</em> 29 (5): 760–69.
+</div>
+<div id="ref-patnaik2011exchange" class="csl-entry" role="listitem">
+Patnaik, Ila, Ajay Shah, Anmol Sethy, and Vimal Balasubramaniam. 2011. <span>“The Exchange Rate Regime in Asia: From Crisis to Crisis.”</span> <em>International Review of Economics &amp; Finance</em> 20 (1): 32–43.
+</div>
+<div id="ref-patnaik2010new" class="csl-entry" role="listitem">
+Patnaik, Ila, Ajay Shah, Anmol Sethy, and Achim Zeileis. 2010. <span>“A New Global Database of de Facto Exchange Rate Regimes.”</span> NIPFP DEA Research Program, Working Paper, 2010-8-3.
+</div>
+<div id="ref-sharma2026durability" class="csl-entry" role="listitem">
 Sharma, Anjali, Rajeswari Sengupta, and Ajay Shah. 2026. <span>“Exchange Rate Regime Durability in a Turbulent World.”</span> XKDR Forum.
 </div>
+<div id="ref-zeileis2007exchange" class="csl-entry" role="listitem">
+Zeileis, Achim, Ajay Shah, and Ila Patnaik. 2007. <span>“Exchange Rate Regime Analysis Using Structural Change Methods.”</span>
+</div>
 <div id="ref-zeileis2010testing" class="csl-entry" role="listitem">
-Zeileis, Achim, Ajay Shah, and Ila Patnaik. 2010. <span>“Testing, Monitoring, and Dating Structural Changes in Exchange Rate Regimes.”</span> <em>Computational Statistics &amp; Data Analysis</em> 54 (6): 1696–706.
+———. 2010. <span>“Testing, Monitoring, and Dating Structural Changes in Exchange Rate Regimes.”</span> <em>Computational Statistics &amp; Data Analysis</em> 54 (6): 1696–706.
+</div>
+<div id="ref-fxregime" class="csl-entry" role="listitem">
+———. 2026. <em>Fxregime: Exchange Rate Regime Analysis</em>. <a href="https://doi.org/10.32614/CRAN.package.fxregime">https://doi.org/10.32614/CRAN.package.fxregime</a>.
 </div>
 </div>
 
@@ -676,7 +699,7 @@ Zeileis, Achim, Ajay Shah, and Ila Patnaik. 2010. <span>“Testing, Monitoring, 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/xKDR\.github\.io\/emde-website\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1004,6 +1027,19 @@ Zeileis, Achim, Ajay Shah, and Ila Patnaik. 2010. <span>“Testing, Monitoring, 
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>XKDR Forum.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="feeds/alerts.xml">Alerts feed</a> · <a href="feeds/revisions.xml">Revisions feed</a></p>
+</div>
+  </div>
+</footer>
 
 
 

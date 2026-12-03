@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Exchange rate regimes: revisions</title>
+  <subtitle>Retrospective changes to dated regime breaks and to country statuses between builds</subtitle>
+  <link href="./feeds/revisions.xml" rel="self"/>
+  <id>./feeds/revisions.xml</id>
+  <updated>2026-12-03T00:00:00Z</updated>
+  <author><name>XKDR Forum</name></author>
+</feed>
